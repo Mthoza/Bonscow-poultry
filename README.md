@@ -1,2 +1,3 @@
 this is a website for the Bonscow poultry company.
 it details the scale of their operations and showcases their products and rich heritage
+This external CSS stylesheet was designed to create a modern, professional, and visually appealing website for Bonscow Poultry. The design is inspired by premium agricultural and hatchery websites, with a strong focus on user experience, responsiveness, and aesthetic presentation.
