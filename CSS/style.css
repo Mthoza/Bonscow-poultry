@@ -1,12 +1,5 @@
 
-/* =========================================================
-   BONSCOW POULTRY - PREMIUM MODERN WEBSITE DESIGN
-   Inspired by modern agricultural & hatchery websites
-========================================================= */
-
-/* =========================
-   GOOGLE FONT
-========================= */
+/*GOOGLE FONT*/
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 /* =========================
@@ -61,7 +54,7 @@ body{
 header{
     background:linear-gradient(rgba(0,0,0,0.45),
     rgba(0,0,0,0.45)),
-    url('images/bonscow farm.jpg');
+    url("/images/bonscow\ farm.jpg");
 
     background-size:cover;
     background-position:center;
@@ -92,7 +85,7 @@ header img{
    NAVIGATION
 ========================= */
 nav{
-    background:rgba(255,255,255,0.12);
+    background:rgba(83, 83, 83, 0.12);
     backdrop-filter:blur(12px);
 
     padding:18px 35px;
@@ -980,3 +973,53 @@ ul li:hover{
     }
 }
 
+/* =========================================================
+   CORPORATE ABOUT US - CIRCULAR IMAGES UPGRADE
+========================================================= */
+
+/* Use this wrapper class on your About Us layout grid */
+.About-us-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 40px;
+    text-align: center; /* Centers text and circular images */
+    margin-top: 40px;
+}
+
+/* Apply this class directly to the images you want circular */
+.circle-img {
+    width: 220px;               /* Fixed professional corporate size */
+    height: 220px;              /* Explicitly match width for stability */
+    aspect-ratio: 1 / 1;        /* Forces a perfect square before rounding */
+    object-fit: cover;          /* Prevents stretching or distortion */
+    border-radius: 50% !important; /* Forces perfect circle shape */
+    
+    /* Elegant Corporate Framing */
+    border: 6px solid white;    
+    box-shadow: var(--shadow);
+    background-color: var(--cream);
+    display: block;
+    margin: 0 auto 20px;       /* Centers the circle image in its block */
+    
+    /* Reset & upgrade previous animation constraints */
+    opacity: 0;
+    animation: fadeImage 1.2s ease forwards;
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                box-shadow 0.5s ease, 
+                border-color 0.5s ease;
+}
+
+/* Hover effects custom tailored for corporate profiles */
+.circle-img:hover {
+    transform: scale(1.06) rotate(2deg); /* Sleek corporate micro-interaction */
+    border-color: var(--accent);         /* Dynamically lights up with your gold accent */
+    box-shadow: 0 15px 35px rgba(92, 51, 23, 0.15); /* Warmer shadow using your primary color tint */
+}
+
+/* Responsive adjustment for clean mobile scaling */
+@media(max-width: 480px) {
+    .circle-img {
+        width: 180px;
+        height: 180px;
+    }
+}
