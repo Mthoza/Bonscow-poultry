@@ -1,16 +1,3 @@
-/**
- * Bonscow Poultry - javascript.js
- * Covers all rubric requirements:
- *  2.1 Interactive Elements  – accordion tabs, lightbox gallery, CSS animations
- *  2.2 Dynamic Content       – dynamic product listing + search/filter
- *  4.1 HTML Form             – contact & order form handling
- *  4.2 JS Form Validation    – client-side validation + error messages + AJAX-style submit
- *  SEO / Map                 – Leaflet interactive map on contact page
- */
-
-/* =========================================================
-   UTILITY: wait for DOM
-   ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
 
   detectPage();
@@ -42,11 +29,8 @@ function detectPage() {
   highlightActiveNav();
 }
 
-/* =========================================================
-   SCROLL ANIMATIONS (CSS transitions triggered by JS)
-   ========================================================= */
+/*SCROLL ANIMATIONS (CSS transitions triggered by JS)*/
 function initScrollAnimations() {
-  // Inject animation CSS once
   const style = document.createElement('style');
   style.textContent = `
     .fade-in-up {
@@ -237,9 +221,7 @@ function initScrollAnimations() {
   targets.forEach(el => observer.observe(el));
 }
 
-/* =========================================================
-   NAV HIGHLIGHT
-   ========================================================= */
+/* NAV HIGHLIGHT */
 function highlightActiveNav() {
   const links = document.querySelectorAll('nav a');
   const current = window.location.pathname.split('/').pop().toLowerCase();
@@ -253,9 +235,7 @@ function highlightActiveNav() {
   });
 }
 
-/* =========================================================
-   HOME PAGE
-   ========================================================= */
+
 function initHomePage() {
   // Add pulse hover effect to featured breed images
   document.querySelectorAll('img').forEach(img => {
@@ -276,9 +256,6 @@ function initHomePage() {
   buildLightbox(document.querySelectorAll('img'));
 }
 
-/* =========================================================
-   BREEDS PAGE
-   ========================================================= */
 function initBreedsPage() {
   // Build tabs for each breed section
   const breedHeadings = document.querySelectorAll('h2');
@@ -290,9 +267,7 @@ function initBreedsPage() {
   buildLightbox(document.querySelectorAll('img'));
 }
 
-/**
- * Wraps each breed h2 + siblings up to the next hr into a tab panel
- */
+/*Wraps each breed h2 up to the next hr into a tab panel*/
 function buildBreedTabs(headings) {
   const body = document.body;
   const firstH1 = document.querySelector('h1');
@@ -363,9 +338,7 @@ function switchTab(index, tabBtns, panels) {
   });
 }
 
-/* =========================================================
-   PRODUCTS PAGE – Dynamic content + Search filter
-   ========================================================= */
+/*PRODUCTS PAGE content + Search filter*/
 function initProductsPage() {
   buildProductSearch();
   buildOrderFormValidation();
@@ -400,7 +373,7 @@ function buildProductSearch() {
   const h1 = document.querySelector('h1');
   if (!h1) return;
 
-  // Build search bar
+  //search bar
   const searchWrap = document.createElement('div');
   searchWrap.style.textAlign = 'center';
   const searchInput = document.createElement('input');
@@ -489,7 +462,7 @@ function renderProducts(query, category) {
         <strong style="color:#a76618;font-size:1.05rem;">${p.price}</strong>
       </div>
     `;
-    // Click card to pre-fill order form
+    // Click card to pre fill order form
     card.addEventListener('click', () => {
       const catSel = document.querySelector('select[name="category"]');
       const breedSel = document.querySelector('select[name="breed"]');
@@ -505,9 +478,7 @@ function renderProducts(query, category) {
   });
 }
 
-/* =========================================================
-   ORDER FORM VALIDATION
-   ========================================================= */
+/*ORDER FORM VALIDATION*/
 function buildOrderFormValidation() {
   const form = document.querySelector('form');
   if (!form) return;
@@ -561,9 +532,7 @@ function buildOrderFormValidation() {
   });
 }
 
-/* =========================================================
-   CONTACT PAGE – Form + Map
-   ========================================================= */
+/*CONTACT PAGE – Form + Map*/
 function initContactPage() {
   buildContactFormValidation();
   loadLeafletMap();
@@ -711,9 +680,7 @@ function loadLeafletMap() {
   document.body.appendChild(leafletJS);
 }
 
-/* =========================================================
-   ABOUT PAGE – Team accordion
-   ========================================================= */
+/*ABOUT PAGE – Team accordion*/
 function initAboutPage() {
   // Wrap team member sections in an accordion
   const teamHeading = document.querySelector('h1:not(:first-of-type), h1 ~ h1');
@@ -744,9 +711,7 @@ function initAboutPage() {
   buildLightbox(document.querySelectorAll('img'));
 }
 
-/* =========================================================
-   LIGHTBOX GALLERY
-   ========================================================= */
+/*LIGHTBOX GALLERY*/
 let lightboxImages = [];
 let lightboxIndex = 0;
 
@@ -809,9 +774,7 @@ function closeLightbox() {
   document.body.style.overflow = '';
 }
 
-/* =========================================================
-   ACCORDION HELPER (Home page news)
-   ========================================================= */
+/*ACCORDION HELPER (Home page news)*/
 function buildAccordionFromList(title, items, parent, originalList) {
   const wrapper = document.createElement('div');
   wrapper.style.margin = '16px 0';
@@ -844,9 +807,7 @@ function buildAccordionFromList(title, items, parent, originalList) {
   }
 }
 
-/* =========================================================
-   FORM VALIDATION HELPERS
-   ========================================================= */
+/*FORM VALIDATION HELPERS*/
 
 /** Prevent digits from being typed into a name field */
 function enforceNameField(input) {
