@@ -571,11 +571,6 @@ html{
     color:black;
 }
 
-/* =========================================================
-   BEAUTIFUL CONTENT STYLING + FADE EFFECTS UPGRADE
-   Add this BELOW your existing CSS
-========================================================= */
-
 /* =========================
    BEAUTIFUL TEXT CONTENT
 ========================= */
@@ -680,10 +675,6 @@ html{
     margin-bottom:20px;
 }
 
-/* =========================
-   IMAGE FADE-IN EFFECT
-========================= */
-
 .gallery img,
 .card img,
 .breed-highlight img{
@@ -741,10 +732,6 @@ html{
     box-shadow:
     0 15px 40px rgba(0,0,0,0.18);
 }
-
-/* =========================
-   PREMIUM CARD LOOK
-========================= */
 
 .card{
     border:1px solid rgba(0,0,0,0.04);
@@ -923,10 +910,6 @@ footer::before{
     }
 }
 
-/* =========================
-   GLASS EFFECT SECTION
-========================= */
-
 .glass-card{
     background:rgba(255,255,255,0.18);
 
@@ -939,10 +922,6 @@ footer::before{
     padding:35px;
 }
 
-/* =========================
-   BEAUTIFUL LISTS
-========================= */
-
 ul li{
     position:relative;
     padding-left:10px;
@@ -953,10 +932,6 @@ ul li:hover{
     transform:translateX(5px);
     color:var(--primary);
 }
-
-/* =========================
-   MOBILE IMPROVEMENTS
-========================= */
 
 @media(max-width:768px){
 
@@ -973,35 +948,30 @@ ul li:hover{
     }
 }
 
-/* =========================================================
-   CORPORATE ABOUT US - CIRCULAR IMAGES UPGRADE
-========================================================= */
-
-/* Use this wrapper class on your About Us layout grid */
 .About-us-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 40px;
-    text-align: center; /* Centers text and circular images */
+    text-align: center; 
     margin-top: 40px;
 }
 
-/* Apply this class directly to the images you want circular */
+
 .circle-img {
-    width: 220px;               /* Fixed professional corporate size */
-    height: 220px;              /* Explicitly match width for stability */
-    aspect-ratio: 1 / 1;        /* Forces a perfect square before rounding */
-    object-fit: cover;          /* Prevents stretching or distortion */
-    border-radius: 50% !important; /* Forces perfect circle shape */
+    width: 220px;               
+    height: 220px;              
+    aspect-ratio: 1 / 1;        
+    object-fit: cover;          
+    border-radius: 50% !important; 
     
-    /* Elegant Corporate Framing */
+    
     border: 6px solid white;    
     box-shadow: var(--shadow);
     background-color: var(--cream);
     display: block;
-    margin: 0 auto 20px;       /* Centers the circle image in its block */
+    margin: 0 auto 20px;      
     
-    /* Reset & upgrade previous animation constraints */
+    
     opacity: 0;
     animation: fadeImage 1.2s ease forwards;
     transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
@@ -1009,14 +979,13 @@ ul li:hover{
                 border-color 0.5s ease;
 }
 
-/* Hover effects custom tailored for corporate profiles */
+
 .circle-img:hover {
-    transform: scale(1.06) rotate(2deg); /* Sleek corporate micro-interaction */
-    border-color: var(--accent);         /* Dynamically lights up with your gold accent */
-    box-shadow: 0 15px 35px rgba(92, 51, 23, 0.15); /* Warmer shadow using your primary color tint */
+    transform: scale(1.06) rotate(2deg); 
+    border-color: var(--accent);         
+    box-shadow: 0 15px 35px rgba(92, 51, 23, 0.15); 
 }
 
-/* Responsive adjustment for clean mobile scaling */
 @media(max-width: 480px) {
     .circle-img {
         width: 180px;
